@@ -1,53 +1,856 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
+<title>Dig Out of Debt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap">
+<style>
+/* Concept: a survey atlas with puzzle-game color. Warm paper, serif headings, muted strata in the mine, flat saturated tiles and ink pill buttons. */
+:root{
+  --bg:#F6F2E8; --panel:#FFFFFF; --panel2:#F3EEE1; --line:#DAD3C2; --ink:#1F2A26; --muted:#5A645E;
+  --yellow:#F9DF6D; --green:#A0C35A; --sky:#B0C4EF; --coral:#F29B8E; --purple:#BA81C5;
+  --gold:#8A6D00; --mint:#3D6B2E; --pink:#C0473C; --blue:#4A66B0; --orange:#F0A030; --lamp:#121212; --violet:#7A4E8A; --on-light:#121212;
+  --font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-body:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  --font-mono:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{background-color:var(--bg); background-image:radial-gradient(760px 460px at 50% -140px, rgba(255,200,61,.17), transparent 62%), radial-gradient(620px 520px at 105% 105%, rgba(127,162,255,.12), transparent 60%), radial-gradient(520px 420px at -10% 60%, rgba(169,139,255,.10), transparent 60%);
+  background-attachment:fixed; color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.55; padding-block:18px 56px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:480px; margin-inline:auto; display:grid; gap:18px}
+h1,h2,h3{font-family:var(--font-display); letter-spacing:-.025em; text-wrap:balance; margin:0; line-height:1.05}
+p{margin:0}
+h1:focus,h2:focus,.rtitle:focus{outline:none}
+button{font:inherit; color:inherit}
+:focus-visible{outline:3px solid var(--lamp); outline-offset:3px}
+.eyebrow{font-family:var(--font-mono); font-size:.74rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted)}
+.topbar{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:800; font-size:1.2rem; letter-spacing:-.02em}
+.logo{width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:linear-gradient(180deg,#FFD65C,#FFB81F); color:var(--on-light); box-shadow:0 3px 0 #B87A00}
+.card,.panel{background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:22px; padding:18px; box-shadow:0 14px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07)}
+.panel{display:grid; gap:12px}
+.btn{display:inline-flex; align-items:center; justify-content:center; width:100%; gap:8px; font-weight:800; font-size:1.02rem; letter-spacing:.01em; background:linear-gradient(180deg,#FFD65C,#FFB81F); color:var(--on-light); border:0; border-radius:16px; padding:14px 20px; cursor:pointer; box-shadow:0 5px 0 #B87A00, 0 12px 22px rgba(255,184,31,.22); transition:transform .08s, box-shadow .08s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(4px); box-shadow:0 1px 0 #B87A00, 0 4px 10px rgba(255,184,31,.2)}
+.btn.mint{background:linear-gradient(180deg,#6FF0C0,#2FCB91); box-shadow:0 5px 0 #198A62, 0 12px 22px rgba(79,227,170,.2)}
+.btn.ghost{background:linear-gradient(180deg,#322660,#281E50); color:var(--ink); box-shadow:0 4px 0 #0B0720, inset 0 0 0 1px var(--line)}
+.btn.small{padding:7px 13px; font-size:.82rem; width:auto; border-radius:12px; background:linear-gradient(180deg,#322660,#281E50); color:var(--ink); box-shadow:0 3px 0 #0B0720, inset 0 0 0 1px var(--line)}
+.link{background:none; border:0; color:var(--muted); font-weight:700; cursor:pointer; padding:6px 4px; text-decoration:underline; text-underline-offset:3px}
+.link:hover{color:var(--ink)}
+@media (prefers-reduced-motion: reduce){.btn{transition:none}}
 
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+/* preview */
+.previewhead{display:flex; justify-content:space-between; align-items:center}
+.slide{display:grid; gap:14px}
+.slide h1{font-weight:800; font-size:clamp(3rem,15vw,4.6rem); letter-spacing:-.045em}
+.slide h1 span{background:linear-gradient(180deg,#FFE08A,#FFB81F); -webkit-background-clip:text; background-clip:text; color:transparent}
+.slide h2{font-size:1.75rem; font-weight:800}
+.lead{color:var(--muted); font-size:1.05rem; max-width:44ch}
+#banner{display:block; width:100%; height:auto; border-radius:18px; box-shadow:0 0 0 1px var(--line), 0 10px 24px rgba(0,0,0,.4); aspect-ratio:360/150}
+.tiles{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.tile{display:flex; gap:14px; align-items:center; background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:16px; padding:10px 14px}
+.tile canvas{flex:none; width:56px; height:56px; filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.tile b{display:block; font-family:var(--font-display); font-size:1.08rem; letter-spacing:-.01em}
+.tile span{color:var(--muted); font-size:.93rem; line-height:1.35}
+.tile.good{border-left:4px solid var(--mint)} .tile.bad{border-left:4px solid var(--pink)}
+.tile .fx{display:inline-block; font-family:var(--font-mono); font-size:.78rem; padding:0 8px; border-radius:999px; margin-top:3px}
+.tile.good .fx{background:rgba(79,227,170,.16); color:var(--mint)} .tile.bad .fx{background:rgba(255,111,156,.16); color:var(--pink)}
+.how4{list-style:none; margin:0; padding:0; display:grid; gap:10px; counter-reset:s}
+.how4 li{counter-increment:s; display:flex; gap:12px; align-items:flex-start; color:var(--muted); font-size:.98rem}
+.how4 li::before{content:counter(s); flex:none; width:28px; height:28px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(180deg,#FFD65C,#FFB81F); color:var(--on-light); font-family:var(--font-mono); font-weight:500}
+.how4 b{color:var(--ink)}
+.dots{display:flex; gap:7px; justify-content:center}
+.dots i{width:9px; height:9px; border-radius:50%; background:var(--line); transition:all .2s}
+.dots i.on{width:26px; border-radius:999px; background:var(--gold)}
+.navrow{display:grid; grid-template-columns:1fr 2fr; gap:12px}
+.navrow .btn:only-child{grid-column:1/-1}
 
-    <link rel="stylesheet" href="main.css">
+/* briefing */
+.bigdebt{font-family:var(--font-mono); font-weight:500; font-size:clamp(3.4rem,17vw,5rem); letter-spacing:-.06em; line-height:1; background:linear-gradient(180deg,#FFA3BE,#FF5C8D); -webkit-background-clip:text; background-clip:text; color:transparent}
+.debtlist{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.debtlist li{display:flex; align-items:center; gap:12px; background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:14px; padding:10px 14px}
+.debtlist i{width:12px; height:12px; border-radius:4px; flex:none}
+.debtlist span{flex:1; min-width:0} .debtlist small{display:block; color:var(--muted); font-size:.82rem}
+.debtlist b{font-family:var(--font-mono); font-weight:500}
+.debtlist span b{font-family:var(--font-body); font-weight:700}
+.rules{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.rule{background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:14px; padding:10px; text-align:center}
+.rule b{display:block; font-family:var(--font-mono); font-weight:500; font-size:1.15rem}
+.rule span{font-size:.78rem; color:var(--muted); line-height:1.25; display:block}
+.rule.up b{color:var(--mint)} .rule.down b{color:var(--pink)} .rule.gold b{color:var(--gold)}
 
-    <title>JNL 221 - Lily Silver Portfolio</title>
-  </head>
-  <body>
+/* game */
+.hud{display:grid; gap:10px; padding:14px 16px}
+.hudtop{display:flex; justify-content:space-between; align-items:flex-end; gap:10px}
+.debt small{display:block; font-family:var(--font-mono); font-size:.7rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted)}
+.debt b{font-family:var(--font-mono); font-weight:500; font-size:2.2rem; letter-spacing:-.05em; line-height:1.05}
+.hudbtns{display:flex; gap:8px}
+.dbar{position:relative; height:14px; border-radius:999px; background:rgba(0,0,0,.4); box-shadow:inset 0 0 0 1px var(--line); overflow:hidden}
+.dbar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#FF6F9C,#FFC83D 55%,#4FE3AA); transition:width .4s}
+.lvlrow{display:flex; justify-content:space-between; align-items:center; gap:6px 10px; flex-wrap:wrap; margin-top:-2px}
+.lvlpill{font-family:var(--font-mono); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--on-light); background:var(--gold); border-radius:999px; padding:2px 10px; font-weight:500}
+.lvlgoal{font-family:var(--font-mono); font-size:.68rem; color:var(--muted)}
+.dbar u{position:absolute; top:0; bottom:0; width:2px; background:rgba(255,255,255,.4); z-index:2; text-decoration:none}
+.mini{display:flex; gap:8px; flex-wrap:wrap}
+.mini span{background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:12px; padding:5px 12px; font-size:.85rem; color:var(--muted)}
+.mini b{color:var(--ink); font-family:var(--font-mono)}
+.dnote{display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:.68rem; color:var(--muted); margin-top:-4px}
+.inv{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px}
+.chip{display:grid; justify-items:center; gap:0; background:rgba(0,0,0,.28); border:1px solid var(--line); border-radius:14px; padding:6px 4px 5px; min-width:0}
+.chip canvas{width:24px; height:24px}
+.chip .lbl{font-size:.64rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; font-family:var(--font-mono)}
+.chip b{font-family:var(--font-mono); font-weight:500; font-size:1rem; line-height:1.15}
+.pips{display:inline-flex; gap:3px; height:24px; align-items:center} .pips u{width:9px; height:9px; border-radius:50%; background:var(--line); display:block; text-decoration:none} .pips u.on{background:var(--orange); box-shadow:0 0 8px var(--orange)}
+.stagewrap{position:relative; border-radius:24px; overflow:hidden; background:#000; box-shadow:0 0 0 2px var(--line), 0 0 0 6px rgba(255,200,61,.07), 0 22px 44px rgba(0,0,0,.55); aspect-ratio:360/520}
+#cv{display:block; width:100%; height:100%; touch-action:none; cursor:pointer}
+.pad{position:absolute; left:0; right:0; bottom:0; height:62px; display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:8px 10px}
+.pad button{background:rgba(255,255,255,.1); border:1.5px solid rgba(255,255,255,.3); border-radius:16px; display:grid; place-items:center; cursor:pointer; color:#fff; backdrop-filter:blur(3px)}
+.pad button:active{background:rgba(255,224,138,.35)}
+.overlay{position:absolute; inset:0; background:rgba(8,5,20,.78); backdrop-filter:blur(4px); padding:12px; display:flex; flex-direction:column; justify-content:center; min-height:0}
+.sheet{display:flex; flex-direction:column; min-height:0; max-height:100%; background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line); border-radius:20px; box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.sbody{overflow:auto; padding:16px 16px 6px; display:grid; gap:12px; align-content:start}
+.sfoot{padding:10px 16px 16px}
+.sbody h2{font-size:1.28rem; line-height:1.18}
+.tag{width:max-content; font-family:var(--font-mono); font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; padding:3px 11px; border-radius:999px; background:rgba(255,200,61,.16); color:var(--gold); box-shadow:inset 0 0 0 1px rgba(255,200,61,.4)}
+.opts{display:grid; gap:10px}
+.opt{text-align:left; background:rgba(0,0,0,.28); border:1px solid var(--line); border-radius:16px; padding:12px 14px; cursor:pointer; font-weight:600; display:flex; gap:12px; align-items:flex-start; transition:transform .08s, border-color .1s, background .1s}
+.opt b{flex:none; width:26px; height:26px; border-radius:9px; display:grid; place-items:center; background:var(--line); font-family:var(--font-mono); font-size:.82rem; font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--lamp); transform:translateX(2px)}
+.opt:disabled{cursor:default}
+.opt.gone{opacity:.28; text-decoration:line-through}
+.opt.right{background:linear-gradient(180deg,#6FF0C0,#2FCB91); color:var(--on-light); border-color:transparent} .opt.right b{background:rgba(0,0,0,.18)}
+.opt.wrong{background:linear-gradient(180deg,#FF9AB8,#FF6F9C); color:var(--on-light); border-color:transparent} .opt.wrong b{background:rgba(0,0,0,.18)}
+.hint{color:var(--muted); font-size:.9rem}
+.result{display:flex; gap:12px; align-items:center; border-radius:16px; padding:12px 14px; color:var(--on-light)}
+.result.up{background:linear-gradient(180deg,#6FF0C0,#2FCB91)} .result.down{background:linear-gradient(180deg,#FF9AB8,#FF6F9C)} .result.blocked{background:linear-gradient(180deg,#A9C0FF,#7FA2FF)}
+.result svg{flex:none; width:34px; height:34px; padding:6px; border-radius:50%; background:rgba(0,0,0,.16)}
+.rtitle{font-family:var(--font-display); font-weight:800; font-size:1.4rem; line-height:1.05}
+.result p{font-size:.9rem; font-weight:600; margin-top:2px}
+.ans{background:rgba(79,227,170,.1); border:1px solid rgba(79,227,170,.45); border-radius:14px; padding:10px 14px}
+.ans small,.info small{display:block; font-family:var(--font-mono); font-size:.68rem; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+.ans b{display:block; color:var(--mint); font-size:1.02rem; line-height:1.3}
+.info{border-left:3px solid var(--line); padding-left:12px}
+.info.real{border-left-color:var(--gold)}
+.info p{color:var(--ink); font-size:.98rem}
+.timer{display:grid; gap:7px; text-align:center}
+.tbar{height:12px; border-radius:999px; background:rgba(0,0,0,.4); box-shadow:inset 0 0 0 1px var(--line); overflow:hidden}
+.tbar i{display:block; height:100%; width:0; background:linear-gradient(90deg,#FFC83D,#4FE3AA); border-radius:999px}
+.timer span{font-family:var(--font-mono); font-size:.82rem; color:var(--muted)}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 
-    <div class="container">
+/* end */
+.endtitle{font-weight:800; font-size:clamp(2.4rem,11vw,3.4rem); letter-spacing:-.04em}
+.endtitle span{background:linear-gradient(180deg,#8FF5CF,#2FCB91); -webkit-background-clip:text; background-clip:text; color:transparent}
+.stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+.stat{background:rgba(0,0,0,.28); border:1px solid var(--line); border-radius:16px; padding:12px 14px}
+.stat small{display:block; font-family:var(--font-mono); font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.stat b{font-family:var(--font-mono); font-weight:500; font-size:1.5rem; line-height:1.2}
+.stat span{display:block; font-size:.84rem; color:var(--muted)}
+.lessons{margin:0; padding:0; list-style:none; display:grid; gap:10px}
+.lessons li{background:rgba(0,0,0,.25); border:1px solid var(--line); border-left:4px solid var(--gold); border-radius:14px; padding:10px 14px}
+.lessons b{display:block; font-size:.74rem; font-family:var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--gold)}
+section{display:grid; gap:16px}
+/* ---- bright minimal look ---- */
+body{background-image:none; font-variant-numeric:tabular-nums}
+.eyebrow,.debt small,.tag,.lvlpill,.lvlgoal,.stat small,.ans small,.info small,.chip .lbl,.lessons b,.timer span,.tile .fx{font-family:var(--font-body); font-weight:700}
+.card,.panel{background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:none}
+.logo{background:var(--yellow); color:var(--ink); box-shadow:none; border-radius:9px}
+h1,h2,h3,.topbar,.rtitle{font-weight:800; letter-spacing:-.03em}
+.btn{background:var(--ink); color:#fff; border-radius:999px; box-shadow:none; font-weight:700; letter-spacing:0; transition:transform .08s, background .1s}
+.btn:hover{background:#333; transform:none}
+.btn:active{transform:scale(.98); box-shadow:none}
+.btn.mint{background:var(--green); color:var(--ink); box-shadow:none}
+.btn.mint:hover{background:#8FB34A}
+.btn.ghost,.btn.small{background:#fff; color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover,.btn.small:hover{background:var(--panel2)}
+.btn.small{font-weight:700}
+.slide h1 span{background:var(--yellow); -webkit-background-clip:border-box; background-clip:border-box; color:var(--ink); padding:0 .14em; border-radius:8px}
+.endtitle span{background:var(--green); -webkit-background-clip:border-box; background-clip:border-box; color:var(--ink); padding:0 .14em; border-radius:8px}
+.bigdebt{background:none; -webkit-background-clip:border-box; background-clip:border-box; color:#C0392B; font-weight:800; letter-spacing:-.05em}
+.debt b,.stat b,.rule b,.chip b{font-weight:800}
+#banner{border-radius:12px; box-shadow:none}
+.tile,.debtlist li,.rule,.mini span,.chip,.opt,.stat,.lessons li{background:var(--panel2); border:0; border-radius:10px}
+.tile canvas{filter:none}
+.tile.good{box-shadow:inset 5px 0 0 var(--green)} .tile.bad{box-shadow:inset 5px 0 0 var(--coral)}
+.tile .fx{padding:1px 9px}
+.tile.good .fx{background:#E4EFCB; color:#37601F} .tile.bad .fx{background:#FBDDD8; color:#A23327}
+.how4 li::before{background:var(--yellow); color:var(--ink); border-radius:50%; font-weight:800}
+.dots i{background:#E3E0D6} .dots i.on{background:var(--ink)}
+.debtlist i{border-radius:50%}
+.rule.up b{color:#37601F} .rule.down b{color:#C0392B} .rule.gold b{color:#8A6D00}
+.dbar,.tbar{background:#ECE9DF; box-shadow:none}
+.dbar i{background:linear-gradient(90deg,var(--coral),var(--yellow) 50%,var(--green))}
+.dbar u{background:var(--ink); opacity:.55}
+.tbar i{background:var(--green)}
+.lvlpill{background:var(--yellow); color:var(--ink); padding:2px 11px; letter-spacing:.04em}
+.lvlgoal{color:var(--muted)}
+.chip{padding:6px 4px 5px}
+.pips u{background:#D8D5CA} .pips u.on{background:var(--orange); box-shadow:none}
+.stagewrap{border-radius:14px; background:#000; box-shadow:0 0 0 1px var(--line)}
+.overlay{background:rgba(255,255,255,.86); backdrop-filter:blur(5px)}
+.sheet{background:#fff; border:1px solid var(--ink); border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.14)}
+.tag{background:var(--yellow); color:var(--ink); box-shadow:none; letter-spacing:.06em}
+.opt{border:1.5px solid transparent; font-weight:600}
+.opt:hover:not(:disabled){border-color:var(--ink); transform:none}
+.opt b{background:#fff; font-weight:800}
+.opt.right{background:var(--green); color:var(--ink); border-color:var(--green)} .opt.right b{background:rgba(255,255,255,.55)}
+.opt.wrong{background:var(--coral); color:var(--ink); border-color:var(--coral)} .opt.wrong b{background:rgba(255,255,255,.55)}
+.result{border-radius:10px}
+.result.up{background:var(--green)} .result.down{background:var(--coral)} .result.blocked{background:var(--sky)}
+.result svg{background:rgba(255,255,255,.6)}
+.ans{background:#EAF3D6; border:1.5px solid var(--green); border-radius:10px} .ans b{color:#2F5219}
+.info{border-left-color:#E3E0D6} .info.real{border-left-color:var(--yellow)}
+.lessons li{border-left:5px solid var(--yellow); border-radius:10px} .lessons b{color:var(--ink)}
+.pad button{background:rgba(255,255,255,.18); border:1.5px solid rgba(255,255,255,.55); border-radius:14px}
+/* ---- atlas blend ---- */
+.slide h1{line-height:1.3; font-size:clamp(2.6rem,13vw,4rem)}
+.slide h1 span{display:inline-block; line-height:1.05; padding:.04em .14em .08em; margin-top:.06em}
+h1,h2,h3,.topbar,.rtitle,.endtitle,.slide h1,.slide h2{font-family:var(--font-display); font-weight:600; letter-spacing:-.02em}
+.topbar{font-size:1.25rem}
+.logo{background:var(--yellow)}
+.btn:hover{background:#34423C}
+.dbar,.tbar{background:#E9E3D3}
+.dots i{background:#E0D9C7}
+.tile.good{box-shadow:inset 5px 0 0 var(--green)}
+.overlay{background:rgba(246,242,232,.86)}
+.sheet{border:1px solid var(--line); box-shadow:0 14px 34px rgba(31,42,38,.2)}
+.stagewrap{box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(31,42,38,.2)}
+.opt{border-color:transparent}
+</style>
 
-      <div class="row">
+<div class="wrap">
+<header class="topbar" id="topbar"><span class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V9"/><path d="M4 11c1-5 5-7 8-7s7 2 8 7"/></svg></span>Dig Out of Debt</header>
 
-        <header class="col bg-secondary text-white p-2 mb-4">
-          <h3>Lily A. Silver, Syracuse University</h3>
-        </header>
+<section id="preview">
+  <div class="previewhead"><span class="eyebrow" id="stepLbl">Quick tour</span><button class="link" id="skipBtn" type="button">Skip intro</button></div>
+  <article class="slide card" data-s="0">
+    <span class="eyebrow">Meet Penny</span>
+    <h1>Dig Out <span>of Debt</span></h1>
+    <canvas id="banner" width="360" height="150" aria-hidden="true"></canvas>
+    <p class="lead">Penny fell into the Debt Mine. The only way out is up, and the only tools are smart money moves. Ready for a quick tour?</p>
+  </article>
+  <article class="slide card" data-s="1" hidden>
+    <span class="eyebrow">Step 1 of 3</span>
+    <h2>Grab the good stuff</h2>
+    <p class="lead">Slide left and right to catch tokens as they fall.</p>
+    <ul class="tiles" id="goodTiles"></ul>
+    
+  </article>
+  <article class="slide card" data-s="2" hidden>
+    <span class="eyebrow">Step 2 of 3</span>
+    <h2>Dodge the money traps</h2>
+    <p class="lead">These add to your debt if they hit you. Steer around them.</p>
+    <ul class="tiles" id="badTiles"></ul>
+    <p class="hint">Interest and impulse buys only show up in later levels.</p>
+  </article>
+  <article class="slide card" data-s="3" hidden>
+    <span class="eyebrow">Step 3 of 3</span>
+    <h2>Dig with your brain</h2>
+    <ol class="how4" id="how4">
+      <li><span>A <b>rock wall</b> blocks your way after every run.</span></li>
+      <li><span><b>Right answer:</b> you read the answer first, then swing the pickaxe and climb. Debt drops $600.</span></li>
+      <li><span><b>Wrong answer:</b> the floor gives way and your debt grows $300. An emergency fund shield catches you.</span></li>
+      <li><span><b>Three right in a row</b> sets off a double dig.</span></li>
+    </ol>
+    <p class="hint">Controls: arrow keys, tap the sides, swipe, or use the on-screen buttons.</p>
+  </article>
+  <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="navrow"><button class="btn ghost" id="prevBtn" type="button">Back</button><button class="btn" id="nextBtn" type="button">Next</button></div>
+</section>
 
-      </div>
+<section id="briefing" hidden>
+  <article class="card" style="display:grid; gap:14px">
+    <span class="eyebrow">Your starting point</span>
+    <h2 id="bh" tabindex="-1" style="font-size:1.5rem; font-weight:800">Penny owes</h2>
+    <div class="bigdebt" id="bigDebt">$8,000</div>
+    <p class="lead">That is how deep the Debt Mine goes. Climb through 5 levels to reach $0 and the sunshine.</p>
+    <ul class="debtlist" id="debtList"></ul>
+    <div class="rules">
+      <div class="rule up"><b>-$400</b><span>right answer</span></div>
+      <div class="rule down"><b>+$250</b><span>wrong answer</span></div>
+      <div class="rule gold"><b>x2</b><span>3 right in a row</span></div>
+    </div>
+  </article>
+  <button class="btn" id="startBtn" type="button">Start digging</button>
+  <button class="link" id="replayBtn" type="button">Replay the intro</button>
+</section>
 
-      <div class="row">
+<section id="game" hidden>
+  <div class="hud card">
+    <div class="hudtop">
+      <div class="debt"><small>Debt left</small><b id="debtNum">$8,000</b></div>
+      <div class="hudbtns"><button class="btn small" id="pauseBtn" type="button">Pause</button><button class="btn small" id="muteBtn" type="button" aria-pressed="false">Sound on</button></div>
+    </div>
+    <div class="dbar" role="progressbar" aria-label="Debt cleared" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="dbarWrap"><i id="dbarFill"></i><u style="left:20%"></u><u style="left:40%"></u><u style="left:60%"></u><u style="left:80%"></u></div>
+    <div class="lvlrow"><span class="lvlpill" id="lvlPill">Level 1</span><span class="lvlgoal" id="lvlGoal"></span></div>
+    <div class="inv" id="inv">
+      <div class="chip" title="Emergency fund"><canvas data-k="shield" width="48" height="48" aria-hidden="true"></canvas><b id="cShield">0</b><span class="lbl">Shield</span></div>
+      <div class="chip" title="Budget lantern"><canvas data-k="lantern" width="48" height="48" aria-hidden="true"></canvas><b id="cLantern">0</b><span class="lbl">Lantern</span></div>
+      <div class="chip" title="Savings coins"><canvas data-k="coin" width="48" height="48" aria-hidden="true"></canvas><b id="cCoin">0</b><span class="lbl">Coins</span></div>
+      <div class="chip" title="Streak of right answers"><span class="pips" id="pips"><u></u><u></u><u></u></span><b id="cStreak">0</b><span class="lbl">Streak</span></div>
+    </div>
+  </div>
+  <div class="stagewrap" id="stagewrap">
+    <canvas id="cv" width="360" height="520" role="img" aria-label="Mine shaft. Penny climbs upward as you answer money questions."></canvas>
+    <div class="pad" id="pad" hidden>
+      <button type="button" id="bL" aria-label="Move left"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="bR" aria-label="Move right"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="overlay" id="overlay" hidden></div>
+  </div>
+  <div class="sr" id="sr" role="status" aria-live="polite"></div>
+</section>
 
-        <div class="col-lg-7">
+<section id="end" hidden></section>
+</div>
 
-          <h1>Welcome to Lily Silver's Portfolio Page</h1>
+<script>
+/* ---------- data ---------- */
+const START_DEBT=8000, MAXD=9500, RIGHT=400, WRONG=250, STEP=1600, W=360, H=520, LANES=[70,180,290], MY=388;
+let RUN_SCALE=1, EXPLAIN_MS=10000;
+const ITEMS={
+  coin:{n:'Savings coin',d:'Pays down $10 of debt.',good:1},
+  gem:{n:'Side-hustle gem',d:'Pays down $40 of debt.',good:1},
+  paycheck:{n:'Paycheck',d:'Pays down $60 of debt.',good:1},
+  boost:{n:'Overtime boost',d:'Coins and gems pay double for 6 seconds.',good:1},
+  shield:{n:'Emergency fund',d:'Catches you after one wrong answer.',good:1},
+  lantern:{n:'Budget lantern',d:'Removes one wrong answer.',good:1},
+  late:{n:'Late fee',d:'Adds $40 to your debt.',good:0},
+  interest:{n:'Interest',d:'Adds $30 to your debt.',good:0},
+  impulse:{n:'Impulse buy',d:'Adds $60 to your debt.',good:0},
+  scam:{n:'Scam text',d:'Adds $80 to your debt.',good:0}
+};
+const HIT={late:40,interest:30,impulse:60,scam:80};
+const LEVELS=[
+ {n:'Pebble Pit',speed:175,gap:.62,dur:9,pair:0,line:.12,tiers:[1],note:'Tokens fall at a steady pace and the questions start easy. Warm up here.',w:{coin:.49,shield:.05,lantern:.06,late:.20}},
+ {n:'Credit Caverns',speed:205,gap:.52,dur:9.5,pair:.05,line:.12,tiers:[1,2],note:'Faster tokens, your first interest traps and a few medium questions.',w:{coin:.47,shield:.05,lantern:.06,late:.16,interest:.14}},
+ {n:'Interest Tunnels',speed:235,gap:.45,dur:10,pair:.12,line:.12,tiers:[2],note:'Things speed up and tokens sometimes come in pairs. Medium questions only.',w:{coin:.51,shield:.05,lantern:.05,late:.10,interest:.14,impulse:.12}},
+ {n:'Scam Shaft',speed:268,gap:.40,dur:10,pair:.25,line:.12,tiers:[2,3],note:'Fast, crowded and tricky. Some hard questions now.',w:{coin:.52,shield:.05,lantern:.05,late:.10,interest:.13,impulse:.15}},
+ {n:'The Final Climb',speed:300,gap:.36,dur:10.5,pair:.35,line:.12,tiers:[3],note:'The fastest level, with the hardest questions. The sunshine is close.',w:{coin:.53,shield:.05,lantern:.05,late:.09,interest:.12,impulse:.16}}
+];
+const target=l=>l>=LEVELS.length-1?0:START_DEBT-(l+1)*STEP;
+const newItems=l=>{const seen=new Set();for(let i=0;i<l;i++)Object.keys(LEVELS[i].w).forEach(k=>seen.add(k));return Object.keys(LEVELS[l].w).filter(k=>!seen.has(k));};
+const Q=[
+ {c:'Credit',q:'What does APR tell you?',o:['The yearly cost of borrowing, including interest','How many points your credit score has','The size of your monthly payment'],
+  e:'APR is the annual percentage rate: the yearly price of a loan or card. A higher APR means more interest. For example, a $1,000 balance at 24% APR costs about $20 a month in interest if you carry it.',t:'Before you borrow, compare APRs, not just monthly payments.'},
+ {c:'Debt',q:'You only pay the minimum on a credit card. What usually happens to the balance?',o:['It shrinks very slowly, because much of each payment is interest','It shrinks quickly','It disappears after a year'],
+  e:'Minimum payments are small on purpose. Early on, most of each one covers interest, so the balance barely moves. A $1,000 balance at 24% APR can take many years to clear on minimums alone.',t:'Add even $25 a month on top of the minimum and you cut both the time and the interest.'},
+ {c:'Credit',q:'Which part of your credit score matters most?',o:['Paying your bills on time','How much money you earn','How many apps are on your phone'],
+  e:'Payment history is the biggest piece of a FICO score, around 35%. Your income is not part of your credit score at all.',t:'Set up autopay for at least the minimum so one busy week cannot cost you.'},
+ {c:'Credit',q:'What is credit utilization?',o:['The share of your credit limit you are using','How often you check your score','The number of cards in your wallet'],
+  e:'If your limit is $1,000 and your balance is $500, your utilization is 50%. Keeping it under 30%, and lower is better, helps your score.',t:'Pay down your card before the statement closes so a lower balance gets reported.'},
+ {c:'Debt',q:'Card A has 27% APR and an $800 balance. Card B has 12% APR and a $2,000 balance. You have extra cash. Where does it go first?',o:['Card A, the highest interest rate','Card B, the bigger balance','Split it evenly'],
+  e:'Paying the highest APR first is called the avalanche method, and it costs the least interest overall. Keep paying at least the minimum on every other card.',t:'List your debts by APR, then aim all extra cash at the top one.'},
+ {c:'Debt',q:'The "snowball" method means...',o:['Paying off your smallest balance first for quick wins','Paying the highest interest rate first','Skipping payments until the debt goes away'],
+  e:'Snowball clears the smallest balance first, then rolls that payment into the next debt. It can cost a little more than avalanche, but the early wins keep many people going. Either one beats doing nothing.',t:'Pick the method you will actually stick with.'},
+ {c:'Saving',q:'What is a starter emergency fund?',o:['A small cushion, often $500 to $1,000, for surprise bills','Money set aside for vacations','A higher credit limit'],
+  e:'A starter fund stops a flat tire or a vet bill from turning into card debt. Over time, many people build toward three to six months of basic expenses.',t:'Keep it in its own savings account so it does not blend in with spending money.'},
+ {c:'Budgeting',q:'In the 50/30/20 guide, what is the 20?',o:['Savings and extra debt payments','Fun spending','Rent'],
+  e:'The guide splits take-home pay: about 50% for needs, 30% for wants and 20% for savings and debt payoff. It is a starting point, so adjust it. If you carry debt, you might trim wants for a while.',t:'Add up last month and see how close you already are.'},
+ {c:'Debt',q:'What is true about payday loans?',o:['They often have an APR in the hundreds of percent','They are the cheapest way to borrow','They build your credit quickly'],
+  e:'A typical fee of $15 per $100 for two weeks works out to roughly 391% APR. Many borrowers end up rolling the loan over and paying fee after fee.',t:'Try a credit union small loan, a payment plan with the biller, or an advance from your employer first.'},
+ {c:'Scams',q:'A caller says you owe taxes and must pay today with gift cards. What do you do?',o:['Hang up, because real agencies do not demand gift cards','Buy the cards to be safe','Read them your bank login'],
+  e:'Demands for gift cards, wire transfers or crypto, plus a deadline and a threat, are scam signs. Government agencies contact you by mail first and do not take gift cards.',t:'If you are worried, hang up and call the agency using the number on its official website.'},
+ {c:'Debt',q:'A debt collector calls. What is a smart first step?',o:['Ask for written validation of the debt before paying','Pay right away over the phone','Throw away every letter'],
+  e:'In the US you can ask the collector to send written validation of the debt, and you generally have 30 days after first contact to dispute it. Check that the debt and the amount are really yours before you pay.',t:'Keep notes of every call and never give out bank details to a caller you did not verify.'},
+ {c:'Credit',q:'How late is a payment before it is usually reported to the credit bureaus?',o:['About 30 days late','One day late','One full year late'],
+  e:'You may owe a late fee right away, but lenders usually report a late payment once it is 30 days past due. That mark can stay on your report for years.',t:'If you slip, pay as soon as you can and ask the lender to waive the fee. Many will once.'},
+ {c:'Saving',q:'What does compound interest do?',o:['Earns interest on your interest, which helps savings and hurts debt','Only applies to loans','Is a type of bank fee'],
+  e:'With compounding, interest gets added to your balance and then earns interest too. In savings that snowballs in your favor. On a card balance it works against you.',t:'Start saving early, even small amounts, and pay down compounding debt first.'},
+ {c:'Budgeting',q:'Which pay number should you budget with?',o:['Net pay, what actually lands in your account','Gross pay, before taxes','Your best month of pay'],
+  e:'Gross pay is the number on the job offer. Net pay is what is left after taxes and deductions. Rent and groceries come out of net pay, so build your plan on that.',t:'Look at your last pay stub and note the take-home figure.'},
+ {c:'Work',q:'Your employer offers a 401(k) match. What should you know?',o:['It is free money, so contribute enough to get the full match','It is optional and not worth it','It only applies to managers'],
+  e:'A match is part of your pay. If your employer matches 50% of what you put in up to 6% of your salary, that is an instant 50% return. Many experts suggest getting the match, then attacking high-interest debt.',t:'Check your plan for the exact match rules and any waiting period.'},
+ {c:'Credit',q:'You paid off your oldest card, and it has no annual fee. What is usually smart?',o:['Keep it open and use it for a tiny purchase now and then','Close it right away','Close it and open three new ones'],
+  e:'Closing an old card can shorten your credit history and shrink your total available credit, which raises your utilization. An open, unused card with no fee quietly helps your score.',t:'Put one small bill on it and set autopay so it stays active.'},
+ {c:'Debt',q:'A 0% balance transfer card sounds great. What should you check?',o:['The transfer fee and when the intro rate ends','The color of the card','Nothing, it is always free'],
+  e:'Transfers often carry a 3% to 5% fee, and the 0% period ends, after which the rate can jump. It only helps if you can pay the balance down before then and stop adding new charges.',t:'Divide the balance by the number of promo months to get your monthly target.'},
+ {c:'Credit',q:'Where can you get your free credit reports?',o:['AnnualCreditReport.com, the official site','Any site asking for your card number for a free report','A company that charges a monthly fee'],
+  e:'You can get free reports from Equifax, Experian and TransUnion at AnnualCreditReport.com. Checking your own report does not hurt your score, and it is how you catch errors or accounts you do not recognize.',t:'Look for accounts you never opened, then dispute mistakes in writing.'},
+ {c:'Spending',q:'You signed up for a free trial. What is the smart move?',o:['Set a reminder to cancel before it renews','Delete the app, which cancels it','Trials never charge you'],
+  e:'Trials usually need a payment method and turn into paid plans automatically. Deleting the app does not cancel anything. You must cancel in the account settings.',t:'Cancel on day one if you can. Many services let you keep the trial until it ends.'},
+ {c:'Saving',q:'What is a sinking fund?',o:['Small amounts set aside for a known future cost','A fund that loses money','A kind of loan'],
+  e:'It is a mini savings goal for something you know is coming: car repairs, holiday gifts, an annual fee. Setting aside $20 a month gives you $240 by the time the bill arrives.',t:'Name the bill, divide it by the months you have, and automate that amount.'},
+ {c:'Debt',q:'Your student loan payment is getting hard to cover. What is the best first move?',o:['Contact your servicer about options like income-driven plans','Quietly stop paying','Take out a payday loan'],
+  e:'Federal student loans come with options such as income-driven repayment plans, and servicers can walk you through them. Missing payments can hurt your credit and bring fees, so talk to them early.',t:'Call or log in before the due date, not after.'},
+ {c:'Credit',q:'What range do FICO credit scores use?',o:['300 to 850','0 to 100','1 to 10'],
+  e:'FICO scores run from 300 to 850. Roughly 670 and up is considered good, and 740 and up is very good. Higher scores usually get lower interest rates.',t:'Check your score for free in many banking or card apps.'},
+ {c:'Saving',q:'Where should your emergency savings live?',o:['A separate savings account you can reach quickly','Invested in one risky stock','Hidden in a shoebox'],
+  e:'Emergency money should be safe and available. A high-yield savings account at an FDIC-insured bank pays more interest than a regular account and protects deposits up to $250,000.',t:'Nickname the account "Emergencies only" so you think twice before dipping in.'},
+ {c:'Spending',q:'What is the 24-hour rule?',o:['Wait a day before buying something you do not need','Buy it before the sale ends','Return everything within 24 hours'],
+  e:'Urgency is a sales tool. Waiting a day lets the excitement fade, and the things you still want tomorrow are the ones worth buying.',t:'Add it to a wish list and set a reminder for tomorrow.'},
+ {c:'Credit',q:'Which one helps build your credit history?',o:['A credit card used responsibly and paid on time','A debit card','Paying with cash'],
+  e:'Credit cards and loans are reported to the bureaus. Debit card and cash purchases are not. If you are starting out, a secured card or a credit-builder loan are common ways to begin.',t:'Charge one small bill and pay the full balance every month.'},
+ {c:'Debt',q:'You pay more than the minimum on a loan. Where does the extra usually go?',o:['Toward the principal, cutting future interest','It vanishes','Only toward fees'],
+  e:'Extra payments reduce the principal, which is the amount you actually owe. Less principal means less interest next month. With some loans you need to tell the lender to apply extra money to principal.',t:'Round your payment up to the nearest $10 or $25 and keep it there.'},
+ {c:'Scams',q:'An ad promises a "guaranteed" 30% return every month. What is it?',o:['A red flag, because big guaranteed returns are a classic scam sign','A great deal','Safe if a friend recommends it'],
+  e:'Real investments carry risk, and nobody can guarantee high returns. Pressure to hurry and promises of easy money are the hallmarks of fraud, even when the pitch comes from someone you know.',t:'Search the company name plus "scam" and check regulator sites before sending money.'}
+];
 
-          <h2>Meet Lily Silver, a student at Syracuse University</h2>
+const TIER1=[0,2,3,6,7,9,13,18,21,23,26], TIER3=[14,16,20];
+Q.forEach((q,i)=>{q.T=TIER1.includes(i)?1:TIER3.includes(i)?3:2;});
+Q.push(...[{"c": "Credit", "q": "Lenders talk about your \"debt-to-income ratio\". What is it?", "o": ["Your monthly debt payments divided by your monthly income", "Your total debt divided by your credit score", "The number of loans you have divided by your age"], "e": "DTI compares what you owe each month to what you earn each month. If you pay $600 a month toward debts and earn $2,400 before taxes, your DTI is 25%. Lenders get more cautious as it climbs toward 40% and beyond.", "t": "Add up your monthly minimums and divide by your pay before taxes to see where you stand.", "T": 3}, {"c": "Credit", "q": "You apply for a new credit card. What usually happens to your credit report?", "o": ["A hard inquiry is added, which can dip your score a few points for a while", "Nothing, because applications are invisible", "Your score jumps right away"], "e": "When you apply for credit, the lender pulls your report. That is a hard inquiry. One usually costs only a few points and stops counting toward your score after about a year. Checking your own score is a soft inquiry and does not hurt.", "t": "Apply only when you need the account, and space applications out.", "T": 3}, {"c": "Debt", "q": "You carry a $2,000 balance at 24% APR. About how much interest does the card add in one month?", "o": ["About $40", "About $4", "About $240"], "e": "24% a year is about 2% a month, and 2% of $2,000 is $40. That is money you pay without shrinking what you owe, unless your payment is bigger than the interest.", "t": "Divide the APR by 12 for a quick monthly estimate.", "T": 3}, {"c": "Debt", "q": "You owe $3,000 at 20% APR and pay $300 a month with no new charges. About how long until it is paid off?", "o": ["About 11 months", "About 5 months", "About 3 years"], "e": "Each month about 1.7% interest is added, then your $300 comes off. The balance reaches zero in about 11 months, and you pay roughly $300 in interest along the way.", "t": "Use a payoff calculator before you commit to a plan, and try raising the payment to see the difference.", "T": 3}, {"c": "Credit", "q": "What is a secured credit card?", "o": ["A card backed by a refundable deposit, often used to build credit", "A card that cannot be stolen", "A card that never charges interest"], "e": "You put down a deposit, often $200 to $500, and it usually becomes your credit limit. The issuer reports your payments to the credit bureaus, so on-time use builds history. When you move up to a regular card, the deposit is typically refunded.", "t": "Use it for one small bill and pay in full every month.", "T": 3}, {"c": "Scams", "q": "A company promises to erase your debt and wants a big fee up front before doing anything. What should you think?", "o": ["Be careful, because debt relief sellers who work by phone cannot legally charge before settling a debt", "Great, that means they are serious", "Pay quickly before the offer ends"], "e": "US rules ban phone-based debt relief companies from charging fees before they settle or reduce at least one of your debts. Up-front fees, guaranteed results and pressure to stop talking to your creditors are warning signs.", "t": "Nonprofit credit counseling agencies can help you build a repayment plan. Look for ones affiliated with the NFCC.", "T": 3}, {"c": "Taxes", "q": "You get a big tax refund every year. What does that usually mean?", "o": ["Too much was withheld from your paychecks, like an interest-free loan to the government", "The government gave you a gift", "You earned a bonus"], "e": "A refund is your own money coming back. If withholding is set too high, you handed over cash all year. You can adjust your W-4 at work to keep more in each paycheck, though some people like a refund as forced savings.", "t": "Try the IRS withholding estimator before you change your W-4.", "T": 3}, {"c": "Saving", "q": "What does inflation do to money sitting in a checking account that earns almost no interest?", "o": ["Its buying power slowly shrinks", "Nothing at all", "It grows faster"], "e": "When prices rise, each dollar buys less. Cash you need soon belongs in a safe place, ideally a high-yield savings account that pays interest. Money for goals many years away usually needs to be invested to keep up.", "t": "Keep your emergency fund in an insured high-yield savings account.", "T": 3}, {"c": "Credit", "q": "A store card offers \"0% interest for 12 months, deferred\". What is the catch?", "o": ["If you do not pay it off in full in time, interest is charged back to the purchase date", "There is no catch", "The rate gets lower each month"], "e": "With deferred interest, interest quietly builds from day one. Miss the deadline by even a dollar and you owe all of it. A true 0% APR offer does not charge back interest.", "t": "Divide the price by the number of months, set that as autopay, and aim to finish a month early.", "T": 3}, {"c": "Debt", "q": "A friend asks you to cosign their loan. What are you agreeing to?", "o": ["To pay the whole debt if they do not, and it shows on your credit too", "Only to vouch for them", "Nothing, it is just a signature"], "e": "A cosigner is legally on the hook. Missed payments hurt your credit, and the lender can collect from you. The loan can also count against you when you apply for credit of your own.", "t": "Only cosign if you could comfortably pay the entire loan yourself.", "T": 3}, {"c": "Debt", "q": "What is true about a cash advance from a credit card?", "o": ["It usually has a fee and starts charging interest right away", "It is interest-free for the first month", "It counts as a purchase with a grace period"], "e": "Cash advances typically carry a fee of 3 to 5% and a higher APR, and there is usually no grace period, so interest starts the day you take the cash.", "t": "Look at a small credit union loan or a payment plan first.", "T": 3}, {"c": "Credit", "q": "What is a credit card \"grace period\"?", "o": ["Time to pay your statement balance in full without interest on new purchases", "A promise to forgive late fees", "Extra credit limit"], "e": "If you pay the full statement balance by the due date every month, you usually pay no interest on purchases. Carry a balance and the grace period typically goes away until you pay in full again.", "t": "Pay the statement balance, not just the minimum, to keep the interest-free window.", "T": 2}]);
 
-          <img src="https://lilysilver1.github.io/images/lilysilver.jpg" alt="portrait of young woman in black shirt">
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const money=n=>'$'+Math.round(Math.max(0,n)).toLocaleString('en-US');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('cv'),ctx=cv.getContext('2d');
+(function fit(){const d=Math.min(2,window.devicePixelRatio||1);cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);})();
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 
-          <p>I am a sophomore at <em><a href="https://www.syracuse.edu/explore/?utm_campaign=image-f24-gs-brand&utm_medium=search&utm_source=google&utm_content=brand-1&utm_term=syracuse%20university&gad_source=1&gbraid=0AAAAABPZWI46X8eiMJexhT7lwV-Qnx_bR&gclid=Cj0KCQiAire5BhCNARIsAM53K1hxv0Bg9ehci40ji7Fayq__FHjOO_Fa93QXZzblZ2zLWfixeUywOvoaApnHEALw_wcB"> Syracuse University </a></em> studying Magazine, News, and Digital Journalism. </p>
-          <p>On campus I am involved in University Girl Magazine as a writer and am also part of social Greek life. </p>
-       
+/* ---------- sound ---------- */
+let AC=null,muted=false;
+function sfx(k){
+  if(muted)return;try{
+    if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    const seq={coin:[[880,.06,'square'],[1320,.08,'square']],gem:[[660,.07,'triangle'],[990,.07,'triangle'],[1320,.1,'triangle']],shield:[[523,.09,'sine'],[784,.14,'sine']],lantern:[[440,.08,'sine'],[660,.12,'sine']],
+      hit:[[160,.12,'sawtooth'],[110,.16,'sawtooth']],right:[[523,.08,'square'],[659,.08,'square'],[784,.08,'square'],[1047,.16,'square']],wrong:[[330,.12,'sawtooth'],[240,.14,'sawtooth'],[140,.24,'sawtooth']],
+      win:[[523,.1,'square'],[659,.1,'square'],[784,.1,'square'],[1047,.12,'square'],[784,.1,'square'],[1047,.1,'square'],[1319,.3,'square']],dig:[[200,.05,'square']]}[k]||[];
+    let t=AC.currentTime;
+    seq.forEach(([f,d,ty])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.9;});
+  }catch(e){}
+}
 
-          <p><h3>Things I Love about SU</h3>
-            <ul>
-              <li>Food.com</li>
-              <li>Football games</li>
-              <li>Core Life</li>
-            </ul>
-        
-        </div>
+/* ---------- drawing ---------- */
+const KEYS=[{a:0,t:[34,40,44],b:[50,56,58]},{a:.35,t:[70,58,66],b:[96,70,78]},{a:.7,t:[136,92,80],b:[176,118,88]},{a:.92,t:[206,156,106],b:[232,192,122]},{a:1,t:[176,196,239],b:[249,223,109]}];
+function bgCols(a){let i=0;while(i<KEYS.length-2&&a>KEYS[i+1].a)i++;const k0=KEYS[i],k1=KEYS[i+1],p=clamp((a-k0.a)/(k1.a-k0.a),0,1);const m=(x,y)=>x.map((v,j)=>Math.round(v+(y[j]-v)*p));return{t:m(k0.t,k1.t),b:m(k0.b,k1.b)};}
+const rgb=c=>'rgb('+c.join(',')+')';
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const SPECK=Array.from({length:70},()=>({x:30+rnd()*(W-60),y:rnd()*(H+40),r:2+rnd()*5,s:.6+rnd()*.8,l:rnd()>.6}));
+const ZIG=Array.from({length:14},()=>rnd());
 
-      </div>
+function drawItem(c,type,x,y,rot,t){
+  c.save();c.translate(x,y);c.rotate(rot||0);c.lineWidth=1.5;c.strokeStyle='#2A2724';c.lineJoin='round';
+  if(type==='coin'){c.fillStyle='#FFC83D';c.beginPath();c.arc(0,0,14,0,7);c.fill();c.stroke();c.strokeStyle='#C98F0A';c.beginPath();c.arc(0,0,9,0,7);c.stroke();
+    c.fillStyle='#8A5A00';c.font="800 14px 'Libre Franklin',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('$',0,1);}
+  else if(type==='gem'){const g=c.createLinearGradient(-14,-16,14,16);g.addColorStop(0,'#B8F4FF');g.addColorStop(1,'#35B7F0');c.fillStyle=g;c.beginPath();c.moveTo(0,-17);c.lineTo(15,-4);c.lineTo(0,17);c.lineTo(-15,-4);c.closePath();c.fill();c.stroke();
+    c.strokeStyle='rgba(255,255,255,.7)';c.beginPath();c.moveTo(-15,-4);c.lineTo(15,-4);c.moveTo(-6,-4);c.lineTo(0,-17);c.lineTo(6,-4);c.stroke();}
+  else if(type==='shield'){c.fillStyle='#7FA2FF';c.beginPath();c.moveTo(0,-16);c.lineTo(14,-10);c.lineTo(12,6);c.quadraticCurveTo(8,14,0,18);c.quadraticCurveTo(-8,14,-12,6);c.lineTo(-14,-10);c.closePath();c.fill();c.stroke();
+    c.strokeStyle='#fff';c.lineWidth=3.2;c.lineCap='round';c.beginPath();c.moveTo(-6,0);c.lineTo(-1,6);c.lineTo(7,-6);c.stroke();}
+  else if(type==='lantern'){const g=c.createRadialGradient(0,0,2,0,0,24);g.addColorStop(0,'rgba(255,230,140,.7)');g.addColorStop(1,'rgba(255,230,140,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,24,0,7);c.fill();
+    c.strokeStyle='#1B1230';c.lineWidth=2;c.beginPath();c.arc(0,-11,6,Math.PI,0);c.stroke();c.fillStyle='#FF9F5C';rr(c,-9,-11,18,5,2);c.fill();c.stroke();rr(c,-9,10,18,5,2);c.fill();c.stroke();
+    c.fillStyle='#FFF3B0';rr(c,-8,-6,16,16,3);c.fill();c.stroke();c.fillStyle='#FFB020';c.beginPath();c.ellipse(0,2,3,5,0,0,7);c.fill();}
+  else if(type==='late'){c.fillStyle='#FF5A5F';rr(c,-17,-12,34,24,4);c.fill();c.stroke();c.beginPath();c.moveTo(-17,-12);c.lineTo(0,2);c.lineTo(17,-12);c.stroke();
+    c.fillStyle='#fff';c.font="800 9px 'Libre Franklin',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('LATE',0,6);}
+  else if(type==='interest'){c.fillStyle='#A85CFF';c.beginPath();for(let i=0;i<16;i++){const r=i%2?10:17,a=i/16*Math.PI*2;c.lineTo(Math.cos(a)*r,Math.sin(a)*r);}c.closePath();c.fill();c.stroke();
+    c.fillStyle='#fff';c.font="800 15px 'Libre Franklin',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('%',0,1);}
+  else if(type==='impulse'){c.fillStyle='#FF7AA8';c.beginPath();c.moveTo(-14,-6);c.lineTo(14,-6);c.lineTo(16,15);c.lineTo(-16,15);c.closePath();c.fill();c.stroke();
+    c.beginPath();c.arc(0,-6,7,Math.PI,0);c.stroke();c.fillStyle='#fff';const s=1+Math.sin((t||0)*8)*.15;c.save();c.translate(5,4);c.scale(s,s);c.beginPath();c.moveTo(0,-5);c.lineTo(1.5,-1.5);c.lineTo(5,0);c.lineTo(1.5,1.5);c.lineTo(0,5);c.lineTo(-1.5,1.5);c.lineTo(-5,0);c.lineTo(-1.5,-1.5);c.closePath();c.fill();c.restore();}
+  else if(type==='paycheck'){c.fillStyle='#4FE3AA';rr(c,-18,-11,36,22,4);c.fill();c.stroke();c.strokeStyle='rgba(27,18,48,.45)';c.lineWidth=1.5;rr(c,-14,-7,28,14,2);c.stroke();c.fillStyle='#0E5C45';c.font="800 13px 'Libre Franklin',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('$',0,1);}
+  else if(type==='boost'){const p=1+Math.sin((t||0)*7)*.06;c.scale(p,p);c.fillStyle='#FF9F5C';c.beginPath();c.arc(0,0,16,0,7);c.fill();c.stroke();c.fillStyle='#fff';c.beginPath();c.moveTo(3,-11);c.lineTo(-7,2);c.lineTo(-1,2);c.lineTo(-3,11);c.lineTo(7,-2);c.lineTo(1,-2);c.closePath();c.fill();c.stroke();}
+  else if(type==='scam'){c.fillStyle='#2A2342';c.strokeStyle='#FF8A8F';rr(c,-17,-13,34,24,8);c.fill();c.stroke();c.beginPath();c.moveTo(-8,10);c.lineTo(-12,18);c.lineTo(-1,11);c.fill();c.fillStyle='#FF5A5F';c.font="800 18px 'Libre Franklin',sans-serif";c.textAlign='center';c.textBaseline='middle';c.fillText('!',0,-1);}
+  c.restore();
+}
+function drawPick(c,angle){
+  c.save();c.translate(9,-4);c.rotate(angle);c.lineCap='round';
+  c.strokeStyle='#B79C76';c.lineWidth=3;c.beginPath();c.moveTo(0,5);c.lineTo(0,-27);c.stroke();
+  c.strokeStyle='#CBD2D4';c.lineWidth=3.5;c.beginPath();c.moveTo(-12,-21);c.quadraticCurveTo(0,-32,12,-21);c.stroke();
+  c.restore();
+}
+function drawMiner(c,x,y,o){
+  c.save();c.translate(x,y);
+  const t=o.t||0;let bob=o.pose==='idle'?Math.sin(t*9)*1.4:0;
+  if(o.pose==='cheer')bob=-Math.abs(Math.sin(t*7))*8;
+  c.translate(0,bob);
+  if(o.flash&&Math.floor(t*20)%2===0)c.globalAlpha=.45;
+  const lg=c.createRadialGradient(0,-30,2,0,-30,66);lg.addColorStop(0,'rgba(255,236,170,.34)');lg.addColorStop(1,'rgba(255,236,170,0)');c.fillStyle=lg;c.beginPath();c.arc(0,-30,66,0,7);c.fill();
+  c.lineCap='round';
+  // legs
+  c.strokeStyle='#8FA89E';c.lineWidth=6;c.beginPath();c.moveTo(-5,12);c.lineTo(-5,24);c.moveTo(5,12);c.lineTo(5,24);c.stroke();
+  // torso
+  c.fillStyle='#ECE5D4';rr(c,-11,-12,22,26,9);c.fill();
+  c.fillStyle='#D9A432';c.fillRect(-11,1,22,3.5);
+  // arm toward the pick
+  c.strokeStyle='#ECE5D4';c.lineWidth=5;c.beginPath();c.moveTo(8,-7);c.lineTo(10,-3);c.stroke();
+  // head
+  c.fillStyle='#E4C3A2';c.beginPath();c.arc(0,-22,9,0,7);c.fill();
+  c.fillStyle='#3A2F27';
+  if(o.pose==='fall'||o.pose==='ouch'){c.beginPath();c.arc(0,-18,2.4,0,7);c.fill();}
+  else{c.beginPath();c.arc(-3.2,-22,1.3,0,7);c.arc(3.2,-22,1.3,0,7);c.fill();}
+  // helmet
+  c.fillStyle='#D9A432';c.beginPath();c.arc(0,-24,10.5,Math.PI,0);c.closePath();c.fill();c.fillRect(-12.5,-25,25,3);
+  c.fillStyle='#FFF1B8';c.beginPath();c.arc(0,-31,2.6,0,7);c.fill();
+  let ang=.55;
+  if(o.pose==='swing')ang=o.angle;
+  else if(o.pose==='fall'||o.pose==='cheer')ang=-.3;
+  drawPick(c,ang);
+  c.restore();
+}
+function drawBG(){
+  const a=G.altDisp,c=bgCols(a);
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,rgb(c.t));g.addColorStop(1,rgb(c.b));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  for(const s of SPECK){const y=(((s.y+G.scroll*s.s)%(H+40))+(H+40))%(H+40)-20;ctx.fillStyle=s.l?'rgba(255,255,255,.08)':'rgba(0,0,0,.28)';ctx.beginPath();ctx.ellipse(s.x,y,s.r*1.4,s.r,0,0,7);ctx.fill();}
+  if(a>.55){const k=clamp((a-.55)/.45,0,1);const rg=ctx.createRadialGradient(W/2,-30,10,W/2,-30,420);rg.addColorStop(0,'rgba(255,244,190,'+(.7*k)+')');rg.addColorStop(1,'rgba(255,244,190,0)');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);}
+  const wc='rgb('+Math.round(lerp(32,150,a))+','+Math.round(lerp(36,100,a))+','+Math.round(lerp(40,78,a))+')';
+  for(const side of [0,1]){
+    ctx.beginPath();const sx=side?W:0,dir=side?-1:1;ctx.moveTo(sx,-20);
+    for(let y=-20;y<=H+20;y+=20){ctx.lineTo(sx+dir*(24+Math.sin((y+G.scroll)*.05)*5+ZIG[Math.abs(Math.round((y+G.scroll)/20))%ZIG.length]*3),y);}
+    ctx.lineTo(sx,H+20);ctx.closePath();ctx.fillStyle=wc;ctx.fill();ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=2;ctx.stroke();
+  }
+  // depth rail
+  const top=36,bot=H-80,rx=W-12;
+  ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(rx,top);ctx.lineTo(rx,bot);ctx.stroke();
+  ctx.fillStyle='#FFE08A';ctx.beginPath();ctx.arc(rx,top-8,5,0,7);ctx.fill();
+  ctx.fillStyle='#FFC83D';ctx.strokeStyle='#1B1230';ctx.lineWidth=2;ctx.beginPath();ctx.arc(rx,lerp(bot,top,clamp(G.altDisp,0,1)),6,0,7);ctx.fill();ctx.stroke();
+}
+function drawRock(y,crack,alpha){
+  const x0=26,x1=W-26,h=232;ctx.save();ctx.globalAlpha=alpha;
+  ctx.beginPath();ctx.moveTo(x0,y);
+  for(let i=0;i<=8;i++)ctx.lineTo(x0+(x1-x0)*i/8,y+(i%2?6:-4)+ZIG[i]*8);
+  ctx.lineTo(x1,y+h*.5);
+  for(let i=8;i>=0;i--)ctx.lineTo(x0+(x1-x0)*i/8,y+h+(i%2?-10:4)+ZIG[i+2]*10);
+  ctx.closePath();
+  const g=ctx.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#7B746A');g.addColorStop(1,'#54504A');ctx.fillStyle=g;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#2A2724';ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.07)';for(let i=0;i<9;i++){ctx.beginPath();ctx.ellipse(x0+20+ZIG[i]*(x1-x0-40),y+20+ZIG[i+3]*(h-40),12+ZIG[i+1]*14,7+ZIG[i+2]*8,0,0,7);ctx.fill();}
+  ctx.strokeStyle='#2A2724';ctx.lineWidth=3;ctx.lineCap='round';
+  const n=Math.round(crack*6);
+  for(let i=0;i<n;i++){const a=-Math.PI/2+(i-2.5)*.38,sx=W/2,sy=y+h-6;ctx.beginPath();ctx.moveTo(sx,sy);let px=sx,py=sy;for(let k=1;k<5;k++){px+=Math.cos(a)*24+(ZIG[(i+k)%14]-.5)*14;py+=Math.sin(a)*34;ctx.lineTo(px,py);}ctx.stroke();}
+  ctx.fillStyle='rgba(255,255,255,.18)';ctx.font="800 90px 'Libre Franklin',sans-serif";ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',W/2,y+h/2);
+  ctx.restore();
+}
+function drawSurface(p){
+  ctx.save();ctx.globalAlpha=p;
+  ctx.fillStyle='#FFE27A';ctx.beginPath();ctx.arc(70,70,38,0,7);ctx.fill();ctx.strokeStyle='rgba(255,226,122,.5)';ctx.lineWidth=4;for(let i=0;i<12;i++){const a=i/12*Math.PI*2+G.time*.4;ctx.beginPath();ctx.moveTo(70+Math.cos(a)*48,70+Math.sin(a)*48);ctx.lineTo(70+Math.cos(a)*62,70+Math.sin(a)*62);ctx.stroke();}
+  ctx.fillStyle='rgba(255,255,255,.9)';for(const c of [[250,90,1],[170,140,.7]]){ctx.beginPath();ctx.ellipse(c[0],c[1],40*c[2],14*c[2],0,0,7);ctx.ellipse(c[0]+22*c[2],c[1]-8*c[2],24*c[2],14*c[2],0,0,7);ctx.fill();}
+  ctx.fillStyle='#5BC85A';ctx.fillRect(0,MY+26,W,H-MY-26);ctx.fillStyle='#46A647';ctx.fillRect(0,MY+26,W,6);
+  ctx.fillStyle='#8A5A2B';ctx.fillRect(0,MY+64,W,H);
+  ctx.restore();
+}
+function drawFrame(){
+  ctx.save();
+  if(G.shake>0&&!reduce)ctx.translate((Math.random()-.5)*G.shake*14,(Math.random()-.5)*G.shake*14);
+  drawBG();
+  if(G.phase==='win'||G.altDisp>.985)drawSurface(clamp(G.phase==='win'?(G.win.t-.5)/1.2:0,0,1));
+  const ph=G.phase;
+  if(G.wall&&!G.wall.gone)drawRock(G.wall.y,G.wall.crack,1);
+  for(const it of G.items)drawItem(ctx,it.type,it.x,it.y,it.rot,G.time);
+  let pose='idle',angle=0;
+  if(ph==='dig'){const d=G.dig;pose=d.kind==='down'&&d.fallen?'fall':'swing';angle=2.3*(1-clamp(((d.t%.3)/.3)*1.7,0,1))+.1;if(d.fallen)pose='fall';}
+  else if(ph==='win')pose='cheer';
+  const my=G.minerY;
+  if(my<H+60){
+    drawMiner(ctx,G.mx,my,{pose,angle,t:G.time,flash:G.flash>0});
+    if(G.boost>0&&ph==='run'){ctx.strokeStyle='rgba(255,159,92,.9)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(G.mx,my-6,36+Math.sin(G.time*10)*2,0,7);ctx.stroke();ctx.fillStyle='#FFB070';ctx.font="800 13px 'Libre Franklin',sans-serif";ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('x2 '+Math.ceil(G.boost)+'s',G.mx,my-54);}
+    if(G.dig&&G.dig.kind==='blocked'&&G.dig.t>.95&&G.dig.t<1.9){ctx.strokeStyle='rgba(127,162,255,.85)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(G.mx,my-6,38+Math.sin(G.time*14)*2,0,7);ctx.stroke();}
+  }
+  for(const p of G.parts){ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;if(p.sq)ctx.fillRect(p.x-p.size/2,p.y-p.size/2,p.size,p.size*1.4);else{ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,7);ctx.fill();}}
+  ctx.globalAlpha=1;
+  // darkness vignette in the deep
+  const va=lerp(.45,.0,clamp((G.altDisp-.1)/.8,0,1));
+  if(va>.01){const vg=ctx.createRadialGradient(G.mx,MY-30,70,G.mx,MY-30,430);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(4,2,14,'+va+')');ctx.fillStyle=vg;ctx.fillRect(-20,-20,W+40,H+40);}
+  if(G.banner&&G.banner.t<2.4){const b=G.banner,a=clamp(Math.min(b.t/.3,(2.4-b.t)/.6),0,1);ctx.globalAlpha=a;ctx.fillStyle='rgba(18,13,34,.8)';rr(ctx,40,40,W-80,58,16);ctx.fill();ctx.fillStyle='#FFC83D';ctx.font="700 11px 'Libre Franklin',sans-serif";ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('LEVEL '+b.n+' OF '+LEVELS.length,W/2,57);ctx.fillStyle='#fff';ctx.font="800 20px 'Libre Franklin',sans-serif";ctx.fillText(b.name,W/2,80);ctx.globalAlpha=1;}
+  for(const f of G.floats){ctx.globalAlpha=clamp(1.2-f.t/1.2,0,1);ctx.font="700 15px 'Libre Franklin',sans-serif";ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=4;ctx.strokeStyle='#120D22';ctx.strokeText(f.text,f.x,f.y-f.t*38);ctx.fillStyle=f.color;ctx.fillText(f.text,f.x,f.y-f.t*38);}
+  ctx.globalAlpha=1;ctx.restore();
+}
 
-    <!-- Bootstrap Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+/* ---------- state ---------- */
+let G=null,qOrder=[],qPtr=0,timers=[];
+function newGame(){
+  qOrder=Q.map((_,i)=>i).sort(()=>Math.random()-.5);qPtr=0;
+  return {phase:'intro',lvl:0,usedQ:new Set(),boost:0,banner:null,debt:START_DEBT,dd:START_DEBT,shields:0,lanterns:0,streak:0,time:0,shake:0,flash:0,paused:false,
+    altDisp:0,altTarget:0,scroll:0,scrollV:70,lane:1,mx:LANES[1],minerY:MY,items:[],parts:[],floats:[],wall:null,dig:null,run:null,win:null,runs:0,q:null,
+    st:{right:0,wrong:0,coins:0,gems:0,hits:0,best:0,asked:[],missed:[],lv:Array.from({length:LEVELS.length},()=>({right:0,wrong:0,coins:0,hits:0}))}};
+}
+const later=(fn,ms)=>{const id=setTimeout(fn,ms);timers.push(id);return id;};
+let tint=null;
+const clearTimers=()=>{timers.forEach(clearTimeout);timers=[];if(tint){clearInterval(tint);tint=null;}};
+const say=t=>{$('sr').textContent=t;};
+function setHUD(){
+  $('cShield').textContent=G.shields;$('cLantern').textContent=G.lanterns;$('cCoin').textContent=G.st.coins;$('cStreak').textContent=G.streak;
+  document.querySelectorAll('#pips u').forEach((u,i)=>u.classList.toggle('on',G.streak>i));
+  setBar(G.dd);
+  const L=LEVELS[G.lvl];$('lvlPill').textContent='Level '+(G.lvl+1)+' of '+LEVELS.length+' · '+L.n;$('lvlGoal').textContent=G.lvl<LEVELS.length-1?'Goal: '+money(target(G.lvl))+' or less':'Goal: debt-free';
+}
+function setBar(d){const p=clamp(1-Math.max(0,d)/START_DEBT,0,1)*100;$('dbarFill').style.width=p+'%';$('dbarWrap').setAttribute('aria-valuenow',Math.round(p));$('debtNum').textContent=money(d);}
+function float(text,color,x,y){G.floats.push({text,color,x:x??G.mx,y:y??MY-50,t:0});}
+function burst(x,y,n,colors,speed,sq){const k=reduce?Math.ceil(n/3):n;for(let i=0;i<k;i++){const a=Math.random()*Math.PI*2,s=speed*(.3+Math.random());G.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-speed*.4,life:.9+Math.random()*.6,max:1.3,size:2+Math.random()*4,color:colors[i%colors.length],sq});}}
+function changeDebt(d){G.debt=clamp(G.debt+d,-50,MAXD);}
 
-  </body>
-</html>
+/* ---------- phases ---------- */
+function startRun(){
+  const L=LEVELS[G.lvl];
+  G.phase='run';G.wall=null;G.dig=null;G.minerY=MY;G.lane=1;G.mx=LANES[1];G.scrollV=70;
+  const i=G.runs++,first=G.runs===1;
+  G.run={t:0,dur:L.dur*RUN_SCALE,spawn:.6,gap:L.gap*(first?1.5:1),idx:i,first};
+  hideOverlay();$('pad').hidden=false;$('pauseBtn').hidden=false;setHUD();
+  say('Level '+(G.lvl+1)+', '+L.n+'. Move left and right to collect tokens and dodge fees.');
+}
+function pickType(L){let tot=0;for(const k in L.w)tot+=L.w[k];let r=Math.random()*tot;for(const k in L.w){r-=L.w[k];if(r<=0)return k;}return 'coin';}
+function capType(t){if((t==='shield'&&G.shields>=2)||(t==='lantern'&&G.lanterns>=2)||(t==='boost'&&G.boost>0))return 'coin';return t;}
+function addItem(type,lane,y,vy){G.items.push({type,x:LANES[lane],y,rot:(Math.random()-.5)*.5,vy});}
+function spawn(){
+  const L=LEVELS[G.lvl],first=G.run.first,sp=L.speed*(first?.82:1);
+  const type=capType(pickType(L)),lane=Math.floor(Math.random()*3);
+  const mul=type==='paycheck'?1.25:type==='boost'?1.2:1;
+  if(type==='coin'&&!first&&Math.random()<L.line){for(let k=0;k<4;k++)addItem('coin',lane,-30-k*46,sp);return;}
+  addItem(type,lane,-30,sp*mul*(.9+Math.random()*.25));
+  if(!first&&Math.random()<L.pair){
+    let t2=capType(pickType(L));if(!ITEMS[type].good&&!ITEMS[t2].good)t2='coin';
+    addItem(t2,(lane+1+Math.floor(Math.random()*2))%3,-30-Math.random()*40,sp*(.9+Math.random()*.25));
+  }
+}
+function collect(it){
+  const t=it.type,lv=G.st.lv[G.lvl],m=G.boost>0?2:1;
+  if(t==='coin'){changeDebt(-10*m);G.st.coins++;lv.coins++;float('-$'+10*m,'#FFC83D');burst(it.x,it.y,6,['#FFC83D','#FFE08A'],110);sfx('coin');}
+  else if(t==='gem'){changeDebt(-40*m);G.st.gems++;float('-$'+40*m+' debt!','#7FE9FF');burst(it.x,it.y,12,['#7FE9FF','#B8F4FF'],160);sfx('gem');}
+  else if(t==='paycheck'){changeDebt(-60);float('Paycheck! -$60','#4FE3AA');burst(it.x,it.y,14,['#4FE3AA','#B6F7DE'],170);sfx('gem');}
+  else if(t==='boost'){G.boost=6;float('Overtime! x2 for 6s','#FFB070');burst(it.x,it.y,14,['#FF9F5C','#FFE08A'],170);sfx('lantern');}
+  else if(t==='shield'){G.shields=Math.min(2,G.shields+1);float('Emergency fund!','#9BB6FF');burst(it.x,it.y,10,['#7FA2FF','#fff'],130);sfx('shield');}
+  else if(t==='lantern'){G.lanterns=Math.min(2,G.lanterns+1);float('Budget lantern!','#FFE08A');burst(it.x,it.y,10,['#FFE08A','#FFB020'],130);sfx('lantern');}
+  else{const c=HIT[t];changeDebt(c);G.st.hits++;lv.hits++;G.shake=.6;G.flash=.6;float('+$'+c+' '+ITEMS[t].n,'#FF7A8A');burst(it.x,it.y,12,['#FF5A5F','#A85CFF','#FF7AA8'],150);sfx('hit');}
+  setHUD();say(ITEMS[t].n+'. Debt '+money(G.debt)+'.');
+}
+function endRun(){
+  G.items.length=0;$('pad').hidden=true;
+  if(G.debt<=0){startWin();return;}
+  G.phase='wall';G.wall={y:-250,crack:0,gone:false,t:0};G.scrollV=15;
+}
+function pickQuestion(){
+  const L=LEVELS[G.lvl],all=Q.map((_,i)=>i),ok=i=>L.tiers.includes(Q[i].T);
+  let pool=all.filter(i=>ok(i)&&!G.usedQ.has(i));
+  if(!pool.length){all.filter(ok).forEach(i=>G.usedQ.delete(i));pool=all.filter(ok);}
+  if(!pool.length)pool=all;
+  const qi=pool[Math.floor(Math.random()*pool.length)];G.usedQ.add(qi);return qi;
+}
+function showQuestion(){
+  G.phase='ask';
+  const qi=pickQuestion(),q=Q[qi];
+  const opts=q.o.map((t,i)=>({t,ok:i===0})).sort(()=>Math.random()-.5);
+  G.q={qi,q,opts,gone:0};
+  renderQuestion();
+}
+function renderQuestion(){
+  const {q,opts}=G.q;
+  showOverlay('<div class="sheet"><div class="sbody"><span class="tag">'+q.c+' · '+['','Easy','Medium','Hard'][q.T]+'</span><h2 id="qh" tabindex="-1">'+esc(q.q)+'</h2><div class="opts">'+opts.map((o,i)=>'<button type="button" class="opt'+(o.gone?' gone':'')+'" data-act="opt" data-i="'+i+'"'+(o.gone?' disabled':'')+'><b>'+(i+1)+'</b><span>'+esc(o.t)+'</span></button>').join('')+'</div></div>'+
+   '<div class="sfoot">'+(G.lanterns>0&&G.q.gone<1?'<button type="button" class="btn mint" data-act="lantern">Use a budget lantern: remove a wrong answer</button>':G.q.gone>=1?'<p class="hint">Lantern used. One wrong answer is crossed out.</p>':'<p class="hint">Collect budget lanterns in the shaft to cross out a wrong answer.</p>')+'</div></div>');
+  const h=$('qh');if(h)h.focus({preventScroll:true});
+}
+function answer(i){
+  if(G.phase!=='ask')return;G.phase='answered';
+  const {opts}=G.q,ok=opts[i].ok,st=G.st;
+  st.asked.push(G.q.qi);
+  document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(opts[k].ok)b.classList.add('right');else if(k===i)b.classList.add('wrong');});
+  let kind,delta=0,msg='';
+  if(ok){st.right++;G.streak++;G.st.lv[G.lvl].right++;delta=-RIGHT;kind='up';if(G.streak>=3){delta-=RIGHT;msg='Dig frenzy! Three right in a row, so you dig twice as far. ';st.best=Math.max(st.best,3);G.streak=0;}else st.best=Math.max(st.best,G.streak);}
+  else{st.wrong++;G.st.lv[G.lvl].wrong++;st.missed.push(G.q.qi);G.streak=0;if(G.shields>0){G.shields--;kind='blocked';}else{kind='down';delta=WRONG;}}
+  G.q.result={ok,kind,delta,msg};setHUD();
+  sfx(ok?'right':'wrong');
+  later(showExplain,750);
+}
+const ICON={up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4 10-10"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  blocked:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/></svg>'};
+function showExplain(){
+  G.phase='explain';const r=G.q.result,q=G.q.q;
+  const head=r.kind==='up'?'Correct!':r.kind==='down'?'Not quite':'Not quite, but you are covered';
+  const sub=r.kind==='up'?r.msg+'Up next: swing the pickaxe and cut your debt by '+money(-r.delta)+'.':r.kind==='down'?'Read the answer below. Next, the floor gives way and your debt grows by '+money(WRONG)+'.':'Your emergency fund shield will catch the fall. No debt added.';
+  const right=G.q.opts.find(o=>o.ok).t;
+  const cta=r.kind==='up'?'Swing the pickaxe':r.kind==='down'?'Brace for the fall':'Hold on tight';
+  showOverlay('<div class="sheet"><div class="sbody"><span class="tag">'+q.c+'</span>'+
+   '<div class="result '+r.kind+'">'+ICON[r.kind]+'<div><div class="rtitle" id="vh" tabindex="-1">'+head+'</div><p>'+esc(sub)+'</p></div></div>'+
+   '<div class="ans"><small>The right answer</small><b>'+esc(right)+'</b></div>'+
+   '<div class="info"><small>Why</small><p>'+esc(q.e)+'</p></div>'+
+   '<div class="info real"><small>Do this in real life</small><p>'+esc(q.t)+'</p></div></div>'+
+   '<div class="sfoot" id="sfoot" style="min-height:76px"></div></div>');
+  const v=$('vh');if(v)v.focus({preventScroll:true});
+  const t0=performance.now();
+  if(tint)clearInterval(tint);
+  tint=setInterval(()=>{
+    const el=performance.now()-t0,left=Math.max(0,EXPLAIN_MS-el);
+    const f=$('tfill'),sc=$('tsec');
+    if(f)f.style.width=Math.min(100,el/EXPLAIN_MS*100)+'%';
+    if(sc)sc.textContent='Take a moment to read. '+Math.ceil(left/1000)+'s';
+    if(left<=0){clearInterval(tint);tint=null;const ft=$('sfoot');
+      if(ft&&G&&G.phase==='explain'){ft.innerHTML='<button type="button" class="btn'+(r.kind==='up'?'':' ghost')+'" data-act="dig" id="nx">'+cta+'</button>';const nx=$('nx');if(nx)nx.focus({preventScroll:true});}}
+  },100);
+}
+function doDig(){
+  if(G.phase!=='explain')return;
+  const r=G.q.result;hideOverlay();changeDebt(r.delta);setHUD();
+  if(r.kind==='up')float('Debt -'+money(-r.delta),'#4FE3AA',W/2,220);else if(r.kind==='down')float('Debt +'+money(WRONG),'#FF6F9C',W/2,220);else float('Shield used!','#9BB6FF',W/2,220);
+  startDig(r.kind);
+}
+function startDig(kind){G.phase='dig';G.dig={t:0,kind,strikes:0,fallen:false,done:false,vy:0};say(kind==='up'?'Digging up.':kind==='down'?'The floor gives way.':'The emergency fund holds.');}
+function afterDig(){
+  if(G.debt<=0){startWin();return;}
+  if(G.lvl<LEVELS.length-1&&G.debt<=target(G.lvl)){levelComplete();return;}
+  startRun();
+}
+function drawIcons(root){root.querySelectorAll('canvas[data-k]').forEach(c=>{const x=c.getContext('2d');const sc=c.width/40;x.scale(sc,sc);drawItem(x,c.dataset.k,20,20,0,0);});}
+function newTilesHTML(l){const nw=l===0?[]:newItems(l);return nw.length?'<div class="info"><small>New token</small><ul class="tiles">'+nw.map(tile).join('')+'</ul></div>':'';}
+function showLevelIntro(l){
+  G.phase='intro';$('pad').hidden=true;const L=LEVELS[l];
+  showOverlay('<div class="sheet"><div class="sbody"><span class="tag">Level '+(l+1)+' of '+LEVELS.length+'</span><h2 id="lh" tabindex="-1">'+L.n+'</h2><p class="lead">'+(l<LEVELS.length-1?'Goal: get your debt to '+money(target(l))+' or less.':'Goal: get your debt all the way to $0.')+'</p>'+newTilesHTML(l)+'</div><div class="sfoot"><button type="button" class="btn" data-act="startlevel" data-l="'+l+'">'+(l===0?'Start digging':'Start level '+(l+1))+'</button></div></div>');
+  drawIcons($('overlay'));const h=$('lh');if(h)h.focus({preventScroll:true});
+}
+function startLevel(l){G.lvl=l;G.banner={t:0,n:l+1,name:LEVELS[l].n};hideOverlay();startRun();}
+function levelComplete(){
+  G.phase='lvldone';G.wall=null;G.minerY=MY;$('pad').hidden=true;
+  const l=G.lvl,L=LEVELS[l];
+  burst(W/2,MY-20,40,['#FFC83D','#5CE6B0','#FF7AA8','#7FA2FF'],260,true);sfx('win');
+  showOverlay('<div class="sheet"><div class="sbody"><span class="tag">Level '+(l+1)+' cleared</span><h2 id="lh" tabindex="-1">'+L.n+' done!</h2><p class="lead">Debt is down to '+money(G.debt)+'. Next goal: '+(l+1<LEVELS.length-1?money(target(l+1))+' or less.':'$0.')+'</p>'+newTilesHTML(l+1)+'</div><div class="sfoot"><button type="button" class="btn" data-act="startlevel" data-l="'+(l+1)+'">Climb to level '+(l+2)+'</button></div></div>');
+  drawIcons($('overlay'));const h=$('lh');if(h)h.focus({preventScroll:true});say('Level '+(l+1)+' cleared.');
+}
+
+function startWin(){G.phase='win';G.win={t:0,conf:false};G.altTarget=1;G.scrollV=500;G.debt=Math.max(0,G.debt);$('pad').hidden=true;hideOverlay();sfx('win');say('You dug out of debt.');}
+function showEnd(){
+  show('end');const e=$('end');const st=G.st,asked=st.asked.length,acc=asked?Math.round(st.right/asked*100):100;
+  const ls=(st.missed.length?st.missed.slice(-5):st.asked.slice(-3)).map(i=>'<li><b>'+Q[i].c+'</b>'+esc(Q[i].t)+'</li>').join('');
+  e.innerHTML='<div><span class="eyebrow">Penny made it</span><h1 class="endtitle" id="eh" tabindex="-1">Back in the <span>sunshine</span></h1></div><p class="lead">You climbed out of '+money(START_DEBT)+' of debt through '+LEVELS.length+' levels, one smart choice at a time.</p>'+
+   '<div class="stats"><div class="stat"><small>Questions right</small><b>'+st.right+' of '+asked+'</b><span>'+acc+'% accuracy</span></div><div class="stat"><small>Best streak</small><b>'+st.best+'</b><span>in a row</span></div><div class="stat"><small>Savings found</small><b>'+st.coins+'</b><span>coins collected</span></div><div class="stat"><small>Fees that hit you</small><b>'+st.hits+'</b><span>fees, interest and scams</span></div><div class="stat"><small>Levels cleared</small><b>'+LEVELS.length+' of '+LEVELS.length+'</b><span>all the way up</span></div><div class="stat"><small>Debt cleared</small><b>'+money(START_DEBT)+'</b><span>down to $0</span></div></div>'+
+   '<div class="panel"><h2 style="font-size:1.3rem">Your climb</h2><ul class="lessons">'+st.lv.map((x,i)=>'<li><b>Level '+(i+1)+' · '+LEVELS[i].n+'</b>'+x.right+' right, '+x.wrong+' missed, '+x.coins+' coins</li>').join('')+'</ul></div>'+
+   '<div class="panel"><h2 style="font-size:1.3rem">'+(st.missed.length?'Lessons to keep':'Flawless dig. Three to remember')+'</h2><ul class="lessons">'+ls+'</ul></div><button class="btn" id="againBtn" type="button">Dig again</button>';
+  window.scrollTo(0,0);const h=$('eh');if(h)h.focus({preventScroll:true});
+}
+
+/* ---------- overlay ---------- */
+function showOverlay(html){const o=$('overlay');o.innerHTML=html;o.hidden=false;o.scrollTop=0;}
+function hideOverlay(){const o=$('overlay');o.hidden=true;o.innerHTML='';}
+
+/* ---------- update ---------- */
+function update(dt){
+  G.time+=dt;if(G.banner)G.banner.t+=dt;G.shake=Math.max(0,G.shake-dt*2.2);G.flash=Math.max(0,G.flash-dt);
+  G.altDisp+=(G.altTarget-G.altDisp)*Math.min(1,dt*2.2);
+  const base=G.phase==='run'?70:15;
+  if(G.phase!=='win'&&!(G.dig&&G.dig.kind==='up'&&G.dig.t>1.0))G.scrollV+=(base-G.scrollV)*Math.min(1,dt*3);
+  if(G.dig&&G.dig.kind==='up'&&G.dig.t>1.0)G.scrollV+=(60-G.scrollV)*Math.min(1,dt*1.6);
+  if(G.phase==='win')G.scrollV+=(40-G.scrollV)*Math.min(1,dt*1.2);
+  G.scroll+=G.scrollV*dt;
+  const dd=G.debt-G.dd;if(Math.abs(dd)>.5){G.dd+=dd*Math.min(1,dt*7);}else G.dd=G.debt;
+  const shown=Math.round(Math.max(0,G.dd));if(shown!==G._shown){G._shown=shown;setBar(shown);}
+  for(const p of G.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=520*dt;p.life-=dt;}G.parts=G.parts.filter(p=>p.life>0);
+  for(const f of G.floats)f.t+=dt;G.floats=G.floats.filter(f=>f.t<1.2);
+  G.mx+=(LANES[G.lane]-G.mx)*Math.min(1,dt*16);
+  const ph=G.phase;
+  if(ph==='run'){
+    const R=G.run;R.t+=dt;R.spawn-=dt;
+    if(G.boost>0)G.boost=Math.max(0,G.boost-dt);
+    if(R.t<R.dur-1.6&&R.spawn<=0){spawn();R.spawn=R.gap*(.8+Math.random()*.4);}
+    for(const it of G.items){it.y+=it.vy*dt;it.rot+=dt*.8*(it.x>180?1:-1)*.5;
+      if(!it.done&&Math.abs(it.x-G.mx)<30&&Math.abs(it.y-MY)<32){it.done=true;collect(it);}}
+    G.items=G.items.filter(it=>!it.done&&it.y<H+40);
+    if(R.t>=R.dur)endRun();
+  }else if(ph==='wall'){
+    const w=G.wall;w.t+=dt;w.y=lerp(-250,120,1-Math.pow(1-clamp(w.t/.9,0,1),3));
+    if(w.t>=1.0)showQuestion();
+  }else if(ph==='dig'){
+    const d=G.dig;d.t+=dt;const si=Math.floor(d.t/.3);
+    if(si>d.strikes&&si<=3){d.strikes=si;const cr=d.strikes/3;
+      if(d.kind==='up'){G.wall.crack=cr;burst(G.mx,G.wall.y+232,10,['#9A9288','#5F5A52','#CFC8BC'],170,true);sfx('dig');G.shake=.35;}
+      else{G.wall.crack=cr*.4;burst(G.mx,G.wall.y+232,8,['#FFE08A','#fff'],150);sfx('dig');G.shake=.2;}}
+    if(d.kind==='up'){
+      if(d.t>=1.05&&!G.wall.gone){G.wall.gone=true;burst(W/2,G.wall.y+120,50,['#9A9288','#5F5A52','#CFC8BC','#3B3732'],300,true);G.shake=.8;G.altTarget=clamp(1-Math.max(0,G.debt)/START_DEBT,0,1);G.scrollV=650;}
+      if(d.t>=2.1&&!d.done){d.done=true;afterDig();}
+    }else if(d.kind==='down'){
+      if(d.t>=1.0&&!d.fallen){d.fallen=true;G.shake=1;G.altTarget=clamp(1-Math.max(0,G.debt)/START_DEBT,0,1);G.scrollV=-500;burst(G.mx,MY+10,24,['#9A9288','#5F5A52','#fff'],220,true);}
+      if(d.fallen){d.vy+=900*dt;G.minerY+=d.vy*dt;}
+      if(d.t>=2.0&&!d.done){d.done=true;G.minerY=MY;G.wall=null;afterDig();}
+    }else{
+      if(d.t>=1.0&&!d.done){G.shake=.5;burst(G.mx,MY+10,16,['#7FA2FF','#fff'],200);}
+      if(d.t>=1.9&&!d.done){d.done=true;G.wall=null;afterDig();}
+    }
+  }else if(ph==='win'){
+    const w=G.win;w.t+=dt;
+    if(w.t>1.6&&!w.conf){w.conf=true;for(let i=0;i<70;i++)G.parts.push({x:W/2+(Math.random()-.5)*200,y:-10-Math.random()*80,vx:(Math.random()-.5)*120,vy:60+Math.random()*120,life:2.4,max:2.4,size:5,sq:true,color:['#FFC83D','#5CE6B0','#FF7AA8','#7FA2FF','#FF9F5C'][i%5]});}
+    if(w.t>4.2)showEnd();
+  }
+}
+let last=0;
+function frame(ts){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,((ts-last)/1000)||0);last=ts;
+  if(!$('preview').hidden&&slide===0)drawBanner(ts/1000);
+  if(!G||$('game').hidden)return;
+  if(!G.paused)update(dt);
+  drawFrame();
+}
+
+/* ---------- intro art ---------- */
+const bn=$('banner'),bc=bn.getContext('2d');
+(function(){const d=Math.min(2,window.devicePixelRatio||1);bn.width=360*d;bn.height=150*d;bc.setTransform(d,0,0,d,0,0);})();
+function drawBanner(t){
+  const g=bc.createLinearGradient(0,0,0,150);g.addColorStop(0,'#262C30');g.addColorStop(1,'#3A3E3E');bc.fillStyle=g;bc.fillRect(0,0,360,150);
+  bc.fillStyle='rgba(255,255,255,.07)';for(let i=0;i<14;i++){bc.beginPath();bc.ellipse((i*61+20)%360,(i*37+((t*10)%150))%150,6,3.5,0,0,7);bc.fill();}
+  const items=[['coin',90,30],['late',150,95],['gem',250,40],['interest',300,100]];
+  items.forEach((it,i)=>drawItem(bc,it[0],it[1],(it[2]+((t*40+i*37)%150)-20+150)%150,Math.sin(t+i)*.3,t));
+  drawMiner(bc,190,118,{pose:'idle',t,angle:0});
+  const vg=bc.createRadialGradient(190,100,30,190,100,230);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(4,2,14,.65)');bc.fillStyle=vg;bc.fillRect(0,0,360,150);
+}
+const FX={coin:'-$10 debt',gem:'-$40 debt',paycheck:'-$60 debt',boost:'x2 for 6 seconds',scam:'+$80 debt',shield:'saves one fall',lantern:'removes a wrong answer',late:'+$40 debt',interest:'+$30 debt',impulse:'+$60 debt'};
+function tile(k){return '<li class="tile '+(ITEMS[k].good?'good':'bad')+'"><canvas width="112" height="112" data-k="'+k+'" aria-hidden="true"></canvas><div><b>'+ITEMS[k].n+'</b><span>'+ITEMS[k].d+'</span><br><span class="fx">'+FX[k]+'</span></div></li>';}
+$('goodTiles').innerHTML=['coin','shield','lantern'].map(tile).join('');
+$('badTiles').innerHTML=['late','interest','impulse'].map(tile).join('');
+
+function _icons(){drawIcons(document);}
+const DEBTS=[['Credit card','24% APR, mostly interest so far',3200,'#FF6F9C'],['Phone and medical bills','Overdue and collecting fees',900,'#FFC83D'],['Car repair loan','Borrowed to keep the car running',1600,'#7FA2FF'],['Student loan','Payments you have not started',2300,'#A98BFF']];
+$('debtList').innerHTML=DEBTS.map(d=>'<li><i style="background:'+d[3]+'"></i><span><b style="font-weight:700">'+d[0]+'</b><small>'+d[1]+'</small></span><b>'+money(d[2])+'</b></li>').join('');
+$('bigDebt').textContent=money(START_DEBT);
+$('how4').innerHTML=['A <b>rock wall</b> blocks your way after every run.','<b>Right answer:</b> you read the answer first, then swing the pickaxe and climb. Debt drops '+money(RIGHT)+'.','<b>Wrong answer:</b> the floor gives way and your debt grows '+money(WRONG)+'. An emergency fund shield catches you.','<b>Three right in a row</b> sets off a double dig.','<b>Five levels</b> to climb. Each has a debt goal, faster tokens and tougher questions.'].map(t=>'<li><span>'+t+'</span></li>').join('');
+_icons();
+
+/* ---------- input ---------- */
+function move(dir){if(!G||G.phase!=='run'||G.paused)return;G.lane=clamp(G.lane+dir,0,2);}
+document.addEventListener('keydown',e=>{
+  if(!$('preview').hidden){if(e.key==='ArrowRight')$('nextBtn').click();else if(e.key==='ArrowLeft'&&slide>0)$('prevBtn').click();return;}
+  if(!G||$('game').hidden)return;
+  if(G.phase==='run'){
+    if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){e.preventDefault();move(-1);}
+    else if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){e.preventDefault();move(1);}
+    else if(e.key==='p'||e.key==='P')togglePause();
+  }else if(G.phase==='ask'&&/^[1-3]$/.test(e.key)){const i=+e.key-1;if(G.q.opts[i]&&!G.q.opts[i].gone)answer(i);}
+});
+let px=0,pt=0;
+cv.addEventListener('pointerdown',e=>{px=e.clientX;pt=performance.now();});
+cv.addEventListener('pointerup',e=>{
+  if(!G||G.phase!=='run')return;const dx=e.clientX-px,r=cv.getBoundingClientRect();
+  if(Math.abs(dx)>28)move(dx>0?1:-1);else{const x=(e.clientX-r.left)/r.width*W;move(x<G.mx?-1:1);}
+});
+$('bL').addEventListener('pointerdown',e=>{e.preventDefault();move(-1);});
+$('bR').addEventListener('pointerdown',e=>{e.preventDefault();move(1);});
+$('bL').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')move(-1);});
+$('bR').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')move(1);});
+$('overlay').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+  if(a==='opt')answer(+b.dataset.i);
+  else if(a==='lantern'){const g=G.q;if(G.lanterns<1||g.gone>=1)return;const wrong=g.opts.map((o,i)=>i).filter(i=>!g.opts[i].ok&&!g.opts[i].gone);if(wrong.length>1){g.opts[wrong[Math.floor(Math.random()*wrong.length)]].gone=true;g.gone=1;G.lanterns--;setHUD();sfx('lantern');renderQuestion();}}
+  else if(a==='dig')doDig();
+  else if(a==='startlevel')startLevel(+b.dataset.l);
+  else if(a==='resume')togglePause();
+});
+function togglePause(){
+  if(!G||G.phase!=='run')return;
+  G.paused=!G.paused;$('pauseBtn').textContent=G.paused?'Resume':'Pause';
+  if(G.paused)showOverlay('<div class="sheet"><div class="sbody"><h2>Paused</h2><p class="hint">Take your time. Penny is not going anywhere.</p></div><div class="sfoot"><button type="button" class="btn" data-act="resume">Resume</button></div></div>');else hideOverlay();
+}
+$('pauseBtn').addEventListener('click',togglePause);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.phase==='run'&&!G.paused)togglePause();});
+$('muteBtn').addEventListener('click',e=>{muted=!muted;e.currentTarget.setAttribute('aria-pressed',muted);e.currentTarget.textContent=muted?'Sound off':'Sound on';});
+let slide=0;const NS=4;
+function show(id){['preview','briefing','game','end'].forEach(k=>$(k).hidden=k!==id);$('topbar').hidden=id==='game';window.scrollTo(0,0);}
+function showSlide(i){
+  slide=clamp(i,0,NS-1);document.querySelectorAll('.slide').forEach((el,k)=>{el.hidden=k!==slide;});
+  document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===slide));
+  $('prevBtn').hidden=slide===0;$('nextBtn').textContent=slide===NS-1?'See how much I owe':'Next';
+  $('stepLbl').textContent=slide===0?'Quick tour':'Quick tour, '+slide+' of 3';
+}
+function showPreview(){show('preview');showSlide(0);}
+function showBriefing(){show('briefing');const h=$('bh');if(h)h.focus({preventScroll:true});}
+function begin(){
+  clearTimers();G=newGame();show('game');$('pauseBtn').textContent='Pause';
+  setHUD();showLevelIntro(0);sfx('lantern');
+}
+$('nextBtn').addEventListener('click',()=>{if(slide===NS-1)showBriefing();else showSlide(slide+1);});
+$('prevBtn').addEventListener('click',()=>showSlide(slide-1));
+$('skipBtn').addEventListener('click',showBriefing);
+$('replayBtn').addEventListener('click',showPreview);
+$('startBtn').addEventListener('click',begin);
+document.addEventListener('click',e=>{if(e.target.id==='againBtn')showBriefing();});
+showSlide(0);
+requestAnimationFrame(frame);
+</script>
